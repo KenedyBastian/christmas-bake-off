@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Great Christmas Cookie Bake Off</title>
+<link rel="stylesheet" href="/contest.css">
+<script src="/contest.js" defer></script>
 <style>
   :root{--red:#9f342c;--green:#173f32;--green-deep:#102f26;--cream:#f4ead3;--paper:#fbf4e4;--brown:#78472d;--gold:#c8a15a;--ink:#30251d}
   *{box-sizing:border-box}
@@ -30,7 +32,7 @@
   section{position:relative;background:var(--paper);border:1px solid var(--gold);border-radius:4px;padding:28px;margin:28px 0;box-shadow:0 8px 22px rgba(5,25,19,.22),inset 0 0 0 5px rgba(200,161,90,.12)}
   section:before{content:"";position:absolute;inset:8px;border:1px solid rgba(200,161,90,.46);pointer-events:none}
   h2{color:var(--red);font-size:clamp(1.55rem,4vw,2rem);margin:0 0 1rem;text-align:center}
-  .tabs{display:flex;justify-content:center;gap:10px;padding:18px 16px 0;background:var(--green-deep);border-bottom:1px solid var(--gold)}
+  .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:18px 16px 0;background:var(--green-deep);border-bottom:1px solid var(--gold)}
   .tab-button{font:700 1rem Georgia,"Times New Roman",serif;color:#f0dfb8;background:transparent;border:1px solid transparent;border-bottom:0;border-radius:4px 4px 0 0;padding:12px 22px;cursor:pointer}
   .tab-button[aria-selected="true"]{background:var(--paper);color:var(--red);border-color:var(--gold)}
   .tab-button:focus-visible{outline:3px solid #e8c978;outline-offset:3px}
@@ -79,7 +81,8 @@
   .bulb:nth-child(3n){animation-duration:1.9s}
   @keyframes twinkle{to{opacity:.35;box-shadow:0 0 2px 0 currentColor}}
   .countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px auto 6px}
-  .countdown .unit{min-width:74px;padding:9px 8px 7px;background:rgba(251,244,228,.08);border:1px solid var(--gold);border-radius:4px;box-shadow:inset 0 0 0 3px rgba(200,161,90,.12)}
+  .countdown .unit{position:relative;min-width:74px;padding:12px 8px 7px;background:rgba(251,244,228,.08);border:1px solid var(--gold);border-radius:4px;box-shadow:inset 0 0 0 3px rgba(200,161,90,.12);overflow:hidden}
+  .countdown .unit:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:repeating-linear-gradient(45deg,#b83235 0 6px,#fbf4e4 6px 12px)}
   .countdown .num{display:block;font-size:1.9rem;font-weight:bold;color:#f8edcf;line-height:1}
   .countdown .lbl{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#e5c889}
   .countdown .done{font-size:1.25rem;color:#f8edcf}
@@ -167,7 +170,8 @@
 
 <nav class="tabs" role="tablist" aria-label="Bake-off pages">
   <button class="tab-button" id="tab-tent" type="button" role="tab" aria-selected="true" aria-controls="panel-tent" tabindex="0">The Bake Tent</button>
-  <button class="tab-button" id="tab-cookies" type="button" role="tab" aria-selected="false" aria-controls="panel-cookies" tabindex="-1">Cookie Ideas</button>
+  <button class="tab-button" id="tab-cookies" type="button" role="tab" aria-selected="false" aria-controls="panel-cookies" tabindex="-1">Cookies</button>
+  <button class="tab-button" id="tab-vote" type="button" role="tab" aria-selected="false" aria-controls="panel-vote" tabindex="-1">Voting</button>
 </nav>
 
 <main>
@@ -205,6 +209,25 @@
     </div>
     <p class="tent">"Is it a soggy bottom? Only the judges (that's you) can say."</p>
   </section>
+  </div>
+
+  <div class="tab-panel" id="panel-vote" role="tabpanel" aria-labelledby="tab-vote" tabindex="0" hidden>
+    <section>
+      <h2>Vote for Your Star Bakers</h2>
+      <p class="cookie-intro">Taste the bakes, admire the decorations, then choose your favourites! You may choose the same cookie or different cookies for the two categories.</p>
+      <div class="contest-actions"><button id="refresh-cookies" class="contest-button" type="button">Refresh cookie lineup</button></div>
+      <form id="vote-form" class="contest-ballot">
+        <div id="contest-gallery" class="cookie-grid"></div>
+        <div class="contest-form">
+          <label for="voter-name">Your name
+            <input id="voter-name" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="60" placeholder="First and last name" required aria-describedby="name-note">
+          </label>
+          <p id="name-note" class="contest-note">One ballot per name, with one vote in each category. Votes are final. Please use your full name so guests with the same first name can each vote.</p>
+          <button id="vote-submit" class="contest-button" type="submit" disabled>Submit my votes</button>
+          <p id="vote-status" class="contest-status" role="status" aria-live="polite">Loading the cookie lineup...</p>
+        </div>
+      </form>
+    </section>
   </div>
 
   <div class="tab-panel" id="panel-cookies" role="tabpanel" aria-labelledby="tab-cookies" tabindex="0" hidden>
@@ -279,6 +302,7 @@
     <div class="dancers" id="dancers2"></div>
   </div>
   <p>Merry Christmas &amp; happy baking! 🎅</p>
+  <p><a href="/admin" style="color:inherit">Host admin</a></p>
 </footer>
 
 <script>
