@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cookie Contest Admin</title>
+  <link rel="stylesheet" href="/contest.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="small">🎄 Christmas Edition 🎄</div>
+    <h1>Cookie Contest Admin</h1>
+  </header>
+  <main class="admin-main">
+    <section class="admin-section">
+      <h2>🍪 Judges' Table</h2>
+      <p class="admin-back"><a href="/">Back to the bake tent</a></p>
+      <p id="admin-status" class="contest-status" role="status" aria-live="polite"></p>
+      <form id="login-form" class="contest-form">
+        <label for="admin-password">Admin password
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="contest-button" type="submit">Log in</button>
+      </form>
+      <div id="admin-actions" class="contest-actions" hidden>
+        <button id="refresh-results" class="contest-button" type="button">Refresh vote counts</button>
+        <button id="logout" class="contest-button" type="button">Log out</button>
+      </div>
+    </section>
+    <div id="admin-dashboard" hidden>
+      <section class="admin-section">
+        <h2>Add a cookie to the lineup</h2>
+        <form id="cookie-form" class="contest-form">
+          <label for="cookie-name">Cookie name (include the baker's name if you like)
+            <input id="cookie-name" name="name" maxlength="100" required>
+          </label>
+          <div class="photo-buttons">
+            <label for="cookie-camera" class="contest-button photo-button">📷 Camera
+              <input id="cookie-camera" class="visually-hidden" type="file" accept="image/*" capture="environment">
+            </label>
+            <label for="cookie-upload" class="contest-button photo-button">🖼️ Select Photo from Camera Roll
+              <input id="cookie-upload" class="visually-hidden" type="file" accept="image/*">
+            </label>
+          </div>
+          <p class="contest-note">Photos are resized and location metadata is removed before publishing. JPEG, PNG, and WebP are supported.</p>
+          <img id="photo-preview" class="admin-photo" alt="Selected cookie photo" hidden>
+          <button id="add-cookie" class="contest-button" type="submit">Add cookie</button>
+          <p id="upload-status" class="contest-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="admin-section">
+        <h2>Private vote counts</h2>
+        <p class="contest-note">Only admins can see these counts. Each guest name submits one ballot with one vote per category.</p>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th scope="col">Cookie</th><th scope="col">Best Tasting</th><th scope="col">Best Decorated</th></tr></thead>
+            <tbody id="vote-counts"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
