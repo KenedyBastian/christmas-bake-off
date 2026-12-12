@@ -166,6 +166,7 @@ class ContestTests(unittest.TestCase):
                      "/images/../data/bakeoff.sqlite3", "/requirements.txt"):
             self.assertEqual(self.request(path)[0], 404)
         self.assertEqual(self.request("/admin")[0], 200)
+        self.assertEqual(self.request("/admin.html")[0], 200)
 
     def test_expired_session_and_login_rate_limit(self):
         with self.server.connect() as db:
