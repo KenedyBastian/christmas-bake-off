@@ -16,6 +16,15 @@
     target.dataset.error = String(error);
   }
 
+  if (location.hostname.endsWith('.github.io')) {
+    login.hidden = true;
+    message(status,
+      'Host admin requires the Bake Off server. GitHub Pages is static and cannot save cookies or ballots. '
+      + 'Run server.py and open /admin on that server.',
+      true);
+    return;
+  }
+
   function authenticated(value) {
     login.hidden = value;
     dashboard.hidden = !value;
