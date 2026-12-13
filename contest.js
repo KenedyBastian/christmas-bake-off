@@ -59,13 +59,25 @@
       if (!data.cookies.length) {
         message('The cookie lineup is coming! Once the host adds photos, you can vote here.');
       } else if (!submitting) {
-        message('Pick one cookie in each category, then submit your ballot.');
+        message('Pick one cookie in each category, then submit your ballot. Tap a choice again to unselect it.');
       }
     } catch (error) {
       loadFailed = true;
       message(error.message, true);
     }
   }
+
+  // Radios can't normally be unchecked, so tapping a selected choice again clears it.
+  gallery.addEventListener('pointerdown', event => {
+    const input = event.target.closest('.cookie-choice')?.querySelector('input');
+    if (input) input.dataset.wasChecked = String(input.checked);
+  });
+  gallery.addEventListener('click', event => {
+    const input = event.target;
+    if (!input.matches('.cookie-choice input')) return;
+    if (input.dataset.wasChecked === 'true') input.checked = false;
+    delete input.dataset.wasChecked;
+  });
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
